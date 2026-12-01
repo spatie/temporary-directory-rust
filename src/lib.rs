@@ -33,6 +33,7 @@ pub enum Error {
 /// Configuration methods consume and return the object. Filesystem operations
 /// return `Result` so callers can inspect cleanup failures.
 #[derive(Debug)]
+#[must_use = "retain the directory to use its paths and manage cleanup"]
 pub struct TemporaryDirectory {
     location: PathBuf,
     name: String,
@@ -150,13 +151,9 @@ impl TemporaryDirectory {
     pub fn path_for(&self, child: impl AsRef<Path>) -> Result<PathBuf, Error> {
         self.require_created()?;
         let child = child.as_ref();
-        let trimmed;
-        let relative = if let Some(text) = child.to_str() {
-            trimmed = text.trim_matches('/').to_owned();
-            Path::new(&trimmed)
-        } else {
-            child
-        };
+        let relative = child
+            .to_str()
+            .map_or(child, |text| Path::new(text.trim_matches('/')));
         if relative.components().any(|c| {
             matches!(
                 c,

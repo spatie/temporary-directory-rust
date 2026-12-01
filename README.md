@@ -44,7 +44,7 @@ You can install the package via Cargo. Add the crate to your application's `Carg
 spatie-temporary-directory = "1"
 ```
 
-Requires Rust 1.89 or newer. No PHP runtime or external programs are required.
+Requires Rust 1.89 or newer.
 
 ## Usage
 
@@ -71,7 +71,7 @@ cargo test --locked --doc
 RUSTDOCFLAGS="-D warnings" cargo doc --locked --no-deps
 ```
 
-Rustdoc compiles and runs every Rust code block in the README and guides. Setup and cleanup use hidden `# ` lines so the displayed examples stay close to the PHP documentation.
+Rustdoc compiles and runs every Rust code block in the README and guides. Setup and cleanup use hidden `# ` lines to keep the examples focused on the directory operations.
 
 ## Changelog
 
