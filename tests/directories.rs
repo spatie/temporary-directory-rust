@@ -18,7 +18,8 @@ fn creates_unique_directories_with_shorthand_and_builder() -> Result<(), Box<dyn
 }
 
 #[test]
-fn names_locations_force_and_lifecycle() -> Result<(), Box<dyn std::error::Error>> {
+fn creates_named_directories_in_missing_parent_locations() -> Result<(), Box<dyn std::error::Error>>
+{
     let parent = tempfile::tempdir()?;
     let directory = TemporaryDirectory::new()
         .location(parent.path().join("nested/"))
@@ -27,31 +28,63 @@ fn names_locations_force_and_lifecycle() -> Result<(), Box<dyn std::error::Error
         .create()?;
     assert_eq!(directory.get_name(), "named");
     assert_eq!(directory.path(), parent.path().join("nested/named"));
+    assert!(directory.exists());
+    Ok(())
+}
+
+#[test]
+fn creates_child_directories_without_creating_files() -> Result<(), Box<dyn std::error::Error>> {
+    let directory = TemporaryDirectory::new()
+        .delete_when_destroyed(true)
+        .create()?;
     let child = directory.path_for("/abc/123/xyz/")?;
+    assert_eq!(child, directory.path().join("abc/123/xyz"));
     assert!(child.is_dir());
     let file = directory.path_for("abc/123/data.txt")?;
     assert!(!file.exists());
+    assert!(file.parent().unwrap().is_dir());
+    Ok(())
+}
+
+#[test]
+fn replaces_existing_directories_only_when_forced() -> Result<(), Box<dyn std::error::Error>> {
+    let parent = tempfile::tempdir()?;
+    let directory = TemporaryDirectory::new()
+        .location(parent.path())
+        .name("named")?
+        .create()?;
+    let file = directory.path_for("data.txt")?;
     fs::write(&file, b"payload")?;
     assert!(matches!(
         TemporaryDirectory::new()
-            .location(parent.path().join("nested"))
+            .location(parent.path())
             .name("named")?
             .create(),
         Err(Error::PathAlreadyExists(_))
     ));
+    assert_eq!(fs::read(&file)?, b"payload");
     let replacement = TemporaryDirectory::new()
-        .location(parent.path().join("nested"))
+        .location(parent.path())
         .name("named")?
         .force()
         .create()?;
-    assert!(!file.exists());
-    fs::write(replacement.path_for("second.txt")?, b"second")?;
-    replacement.empty()?;
     assert!(replacement.exists());
-    assert_eq!(fs::read_dir(replacement.path())?.count(), 0);
-    replacement.delete()?;
-    replacement.delete()?;
-    assert!(!replacement.exists());
+    assert!(!file.exists());
+    Ok(())
+}
+
+#[test]
+fn empties_and_deletes_directories() -> Result<(), Box<dyn std::error::Error>> {
+    let directory = TemporaryDirectory::new()
+        .delete_when_destroyed(true)
+        .create()?;
+    fs::write(directory.path_for("nested/data.txt")?, b"payload")?;
+    directory.empty()?;
+    assert!(directory.exists());
+    assert_eq!(fs::read_dir(directory.path())?.count(), 0);
+    directory.delete()?;
+    directory.delete()?;
+    assert!(!directory.exists());
     Ok(())
 }
 

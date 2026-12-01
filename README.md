@@ -48,16 +48,16 @@ Requires Rust 1.89 or newer.
 
 ## Usage
 
-To create a temporary directory, call `TemporaryDirectory::new().create()?`, or use the shorthand `TemporaryDirectory::make()?`. Use `name`, `location` and `permission` before creation to customize the directory. The [usage guide](docs/usage.md) explains each option with examples.
+To create a temporary directory, call `TemporaryDirectory::new().create()?`, or use the shorthand `TemporaryDirectory::make()?`. Use `name`, `location` and `permission` before creation to customize the directory. The [usage guide](https://spatie.be/docs/temporary-directory-rust/v1/usage) explains each option with examples.
 
 Automatic cleanup is **off by default**. Enable `.delete_when_destroyed(true)` before creation
 to remove the directory at scope exit, including ordinary error returns. Call `delete()` explicitly
 when you need to handle a cleanup error.
 
-- [Installation and setup](docs/installation-and-setup.md)
-- [Directory lifecycle and child paths](docs/usage.md#creating-a-temporary-directory)
-- [Handling errors](docs/usage.md#handling-errors)
-- [Security and platform limits](docs/usage.md#security-and-platform-limits)
+- [Installation and setup](https://spatie.be/docs/temporary-directory-rust/v1/installation-and-setup)
+- [Directory lifecycle and child paths](https://spatie.be/docs/temporary-directory-rust/v1/usage#creating-a-temporary-directory)
+- [Handling errors](https://spatie.be/docs/temporary-directory-rust/v1/usage#handling-errors)
+- [Security and platform limits](https://spatie.be/docs/temporary-directory-rust/v1/usage#security-and-platform-limits)
 
 ## Testing
 
@@ -75,7 +75,7 @@ Rustdoc compiles and runs every Rust code block in the README and guides. Setup 
 
 ## Changelog
 
-See [CHANGELOG.md](CHANGELOG.md).
+See [CHANGELOG.md](https://github.com/spatie/temporary-directory-rust/blob/main/CHANGELOG.md).
 
 ## Contributing
 
@@ -98,4 +98,4 @@ Original PHP package by Alex Vanderbist and [contributors](https://github.com/sp
 
 ## License
 
-MIT. See [LICENSE.md](LICENSE.md).
+MIT. See [LICENSE.md](https://github.com/spatie/temporary-directory-rust/blob/main/LICENSE.md).

@@ -3,6 +3,13 @@ title: Usage
 weight: 4
 ---
 
+- [Create a temporary directory](#creating-a-temporary-directory).
+- [Choose a name](#naming-your-temporary-directory), [location](#setting-a-custom-location-for-a-temporary-directory) or [permissions](#setting-custom-permissions-for-a-temporary-directory).
+- [Create child paths](#determining-paths-within-the-temporary-directory).
+- [Empty](#emptying-a-temporary-directory) or [delete](#deleting-a-temporary-directory) the directory.
+- [Enable automatic cleanup](#deleting-a-temporary-directory-when-the-object-is-destroyed).
+- [Handle errors](#handling-errors) and [filesystem limits](#security-and-platform-limits).
+
 <a id="creating-a-temporary-directory"></a>
 
 ## Creating a temporary directory

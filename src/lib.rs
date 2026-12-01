@@ -145,7 +145,7 @@ impl TemporaryDirectory {
 
     /// Return a child path and create its directories.
     ///
-    /// As in PHP, a path containing a dot is treated as a filename; otherwise the
+    /// A path containing a dot is treated as a filename; otherwise the
     /// full path is created as a directory. Leading/trailing `/` are stripped.
     /// Parent components and existing symlink components are rejected.
     pub fn path_for(&self, child: impl AsRef<Path>) -> Result<PathBuf, Error> {
